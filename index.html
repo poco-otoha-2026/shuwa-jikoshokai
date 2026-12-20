@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>手話講師 音葉｜スマイルぽこ</title>
+<meta name="description" content="手話講師・音葉の自己紹介ページ。手話のオンラインレッスンをしています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- 色と大きさ ---------- */
+:root{
+  --bg:#fdf8f3;          /* 地。ほんのりピーチがかった白 */
+  --surface:#fffdfa;     /* カードの面 */
+  --ink:#3a322c;         /* 本文 */
+  --ink-sub:#625850;     /* 補足の文字 */
+  --line:#eee2d6;
+  --peach:#fbd9c4;       /* ピーチ */
+  --peach-soft:#fde9dc;
+  --mint:#bfe5d5;        /* ミント */
+  --mint-soft:#e2f4ec;
+  --mint-deep:#2c6b56;   /* 小見出しの色（地に対して 4.5:1 以上） */
+  --mint-pale:#a9d8c4;   /* 大きな英字の見出し（飾り） */
+  --orange:#b95a17;      /* ボタンだけに使う色。白い文字が読める濃さ */
+  --orange-deep:#93430c;
+  --r:20px;
+  --ease:cubic-bezier(.4,.4,0,1);
+  --serif:"Lora",serif;
+  --sans:"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:2.1;font-size:16px;overflow-x:hidden;letter-spacing:.04em}
+img,svg{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1080px,100% - 40px);margin-inline:auto}
+.phrase{display:inline-block} /* 言葉の途中で改行させない */
+
+/* 背景のグラデーションが、ゆっくり色を変える */
+@property --a{syntax:"<angle>";inherits:false;initial-value:120deg}
+.bg-shift{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(var(--a),var(--peach-soft) 0%,var(--bg) 45%,var(--mint-soft) 100%);
+  animation:turn 20s linear infinite}
+@keyframes turn{to{--a:480deg}}
+
+/* 開いたときに、ロゴがふわっと出る */
+.opening{position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--peach),var(--mint));transition:opacity .9s var(--ease),visibility .9s}
+.opening.done{opacity:0;visibility:hidden}
+.opening .mark{display:grid;justify-items:center;gap:16px}
+.opening .word{font-family:var(--serif);font-style:italic;font-size:clamp(40px,7vw,72px);color:var(--ink);
+  opacity:0;transform:translateY(12px);animation:rise 1.2s var(--ease) .3s forwards}
+.opening .sub{font-size:14px;color:var(--ink-sub);opacity:0;animation:rise 1.2s var(--ease) .7s forwards}
+.opening svg path{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.6s var(--ease) .2s forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* ヘッダー */
+header{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .4s var(--ease),box-shadow .4s var(--ease)}
+header.scrolled{background:rgba(253,248,243,.92);box-shadow:0 1px 0 var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:var(--serif);font-style:italic;font-size:26px;letter-spacing:0}
+.logo small{font-family:var(--sans);font-style:normal;font-size:12px;color:var(--ink-sub);margin-left:8px}
+nav{display:flex;align-items:center;gap:24px;font-size:14px}
+nav a:not(.btn){position:relative;padding:4px 0}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s var(--ease)}
+nav a:not(.btn):hover::after{transform:scaleX(1);transform-origin:left}
+
+/* ボタン（オレンジはここだけ） */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:10px 12px 10px 22px;border-radius:999px;font-weight:700;font-size:14px;
+  background:var(--orange);color:#fff;transition:background .3s var(--ease),transform .3s var(--ease)}
+.btn:hover{background:var(--orange-deep);transform:translateY(-2px)}
+.btn .ic{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--orange-deep);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.btn:hover .ic{transform:translateX(4px)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--mint-deep);outline-offset:3px}
+
+/* 見出し：大きく淡い英字＋小さな日本語 */
+.sec-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:56px}
+.sec-title .en{font-family:var(--serif);font-style:italic;font-size:clamp(52px,9vw,112px);line-height:1;color:var(--mint-pale);letter-spacing:0}
+.sec-title .ja{font-size:15px;font-weight:700;color:var(--mint-deep)}
+
+/* 下から少し浮き上がって出てくる */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.15s}.d2{transition-delay:.3s}.d3{transition-delay:.45s}
+
+/* 背景のゆるい曲線が、すっと描かれる */
+.curve{position:absolute;pointer-events:none;z-index:-1}
+.curve path{fill:none;stroke:var(--mint);stroke-width:2;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.4s var(--ease)}
+.curve.peach path{stroke:var(--peach)}
+.curve.in path{stroke-dashoffset:0}
+
+section{position:relative;padding-block:140px;overflow-x:clip}
+p{max-width:21em}  /* 1行を短く */
+
+/* 角の丸い写真（いまは絵。写真に差し替えできます） */
+.scene{position:relative;border-radius:var(--r);overflow:hidden;background:var(--peach-soft)}
+.scene svg,.scene img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- ファーストビュー ---------- */
+.hero{padding-top:128px;padding-bottom:96px}
+.hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;height:min(58vh,480px)}
+.fade-pair{position:relative}
+.fade-pair .scene{position:absolute;inset:0;opacity:0;transition:opacity 1.6s var(--ease)}
+.fade-pair .scene.on{opacity:1}
+.fade-pair+.fade-pair{margin-top:64px}
+.hero-copy{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-top:56px}
+.hero-copy .lead{font-size:14px;color:var(--ink-sub);margin-bottom:8px}
+.hero-copy h1{font-size:clamp(32px,5vw,56px);line-height:1.5;font-weight:500;letter-spacing:.08em}
+.hero-copy .tag{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink-sub);text-align:right;line-height:1.7;letter-spacing:0}
+
+/* ---------- はじめまして ---------- */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about h2,.value h2{font-size:clamp(22px,2.8vw,30px);line-height:1.8;font-weight:500;margin-bottom:32px}
+.about p{color:var(--ink-sub);margin-bottom:20px}
+.stack{position:relative;height:440px}
+.stack .scene{position:absolute;box-shadow:0 28px 48px -28px rgba(58,50,44,.4)}
+.stack .a{right:0;top:0;width:76%;height:62%}
+.stack .b{left:0;bottom:0;width:54%;height:48%}
+
+/* ---------- これまでのこと：背景に薄く流れる英字 ---------- */
+.giant{position:absolute;top:48px;left:0;white-space:nowrap;font-family:var(--serif);font-style:italic;
+  font-size:clamp(96px,16vw,220px);line-height:1;color:rgba(44,107,86,.07);pointer-events:none;z-index:-1;will-change:transform;letter-spacing:0}
+.history ol{list-style:none;max-width:720px;margin-left:auto}
+.history li{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:baseline;padding:32px 0;border-bottom:1px solid var(--line)}
+.history li:first-child{border-top:1px solid var(--line)}
+.history .when{font-weight:700;color:var(--mint-deep)}
+
+/* ---------- 大切にしていること ---------- */
+.value-box{background:var(--surface);border-radius:calc(var(--r) * 1.5);padding:72px 64px;position:relative;overflow:hidden;
+  box-shadow:0 30px 60px -40px rgba(58,50,44,.35)}
+.value-box::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;background:var(--peach-soft);z-index:0}
+.value-box>*{position:relative}
+.value .big{font-size:clamp(24px,3.6vw,38px);font-weight:700;line-height:1.7;margin-bottom:32px;max-width:none}
+.value .big em{font-style:normal;background:linear-gradient(transparent 62%,var(--mint) 62%)}
+.value p:not(.big){color:var(--ink-sub)}
+
+/* ---------- できるレッスン ---------- */
+.lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.lesson{background:var(--surface);border-radius:var(--r);overflow:hidden;position:relative;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.lesson:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(58,50,44,.4)}
+.lesson .scene{height:200px;border-radius:0}
+.lesson .body{padding:28px 28px 36px}
+.lesson h3{font-size:18px;line-height:1.6;margin-bottom:8px}
+.lesson p{font-size:15px;color:var(--ink-sub)}
+.lesson .num{position:absolute;right:16px;bottom:-14px;font-family:var(--serif);font-style:italic;font-size:88px;line-height:1;color:rgba(191,229,213,.6)}
+
+/* ---------- お問い合わせ ---------- */
+.contact{padding-block:96px 120px;text-align:center}
+.contact .en{font-family:var(--serif);font-style:italic;font-size:clamp(52px,9vw,112px);line-height:1;color:var(--peach);letter-spacing:0}
+.contact p{margin:24px auto 36px;color:var(--ink-sub)}
+.contact .btn{font-size:16px;padding:16px 16px 16px 32px}
+.contact .btn .ic{width:36px;height:36px}
+
+footer{padding:56px 0 40px;border-top:1px solid var(--line)}
+.ft{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.ft .logo{font-size:40px}
+.ft p,.ft small{font-size:13px;color:var(--ink-sub)}
+
+/* ---------- スマホ ---------- */
+@media (max-width:900px){
+  nav a:not(.btn){display:none}
+  .hero{padding-top:104px}
+  .hero-grid{grid-template-columns:1fr;height:auto}
+  .hero-grid .fade-pair{height:260px}
+  .fade-pair+.fade-pair{display:none}
+  .hero-copy{flex-direction:column;align-items:flex-start}
+  .hero-copy .tag{text-align:left}
+  .about-grid{grid-template-columns:1fr;gap:48px}
+  .stack{height:320px}
+  .history li{grid-template-columns:1fr;gap:4px;padding:24px 0}
+  .value-box{padding:48px 28px}
+  .lesson-grid{grid-template-columns:1fr}
+  section{padding-block:96px}
+  .sec-title{margin-bottom:40px}
+}
+@media (max-width:480px){
+  .logo small{display:none}
+  .btn{font-size:13px;padding:8px 8px 8px 16px}
+}
+
+/* 動きを減らす設定の人には、最初から全部見せる */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .curve path{stroke-dashoffset:0}
+  .opening{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg-shift" aria-hidden="true"></div>
+
+<!-- 開いたときのロゴ -->
+<div class="opening" id="opening" aria-hidden="true">
+  <div class="mark">
+    <svg width="220" height="40" viewBox="0 0 220 40"><path d="M4 30 C 50 4, 90 4, 110 20 S 170 38, 216 10" fill="none" stroke="#2c6b56" stroke-width="2" stroke-linecap="round"/></svg>
+    <div class="word">Smile Poco</div>
+    <div class="sub">手話講師　音葉</div>
+  </div>
+</div>
+
+<!-- 絵の部品（写真のかわり。同じ絵を何度も使う） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 手と手 -->
+    <symbol id="sc-hands" viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="270" fill="#fbd9c4"/>
+      <circle cx="320" cy="60" r="80" fill="#fde9dc"/>
+      <circle cx="60" cy="230" r="70" fill="#e2f4ec"/>
+      <g fill="#f3c7a6">
+        <rect x="92" y="120" width="86" height="96" rx="34"/>
+        <rect x="98" y="66" width="16" height="70" rx="8"/><rect x="118" y="56" width="16" height="78" rx="8"/>
+        <rect x="138" y="58" width="16" height="76" rx="8"/><rect x="158" y="70" width="16" height="66" rx="8"/>
+        <rect x="170" y="128" width="16" height="50" rx="8" transform="rotate(-35 178 150)"/>
+      </g>
+      <g fill="#e8b48e">
+        <rect x="222" y="120" width="86" height="96" rx="34"/>
+        <rect x="226" y="70" width="16" height="66" rx="8"/><rect x="246" y="58" width="16" height="76" rx="8"/>
+        <rect x="266" y="56" width="16" height="78" rx="8"/><rect x="286" y="66" width="16" height="70" rx="8"/>
+        <rect x="214" y="128" width="16" height="50" rx="8" transform="rotate(35 222 150)"/>
+      </g>
+      <path d="M200 92 c-8 -14 -28 -8 -24 8 c3 10 24 22 24 22 s21 -12 24 -22 c4 -16 -16 -22 -24 -8z" fill="#b95a17" opacity=".85"/>
+    </symbol>
+    <!-- オンラインレッスン -->
+    <symbol id="sc-online" viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="270" fill="#e2f4ec"/>
+      <circle cx="330" cy="60" r="70" fill="#bfe5d5"/>
+      <rect x="70" y="56" width="260" height="164" rx="12" fill="#3a322c"/>
+      <rect x="80" y="66" width="240" height="144" rx="6" fill="#fffdfa"/>
+      <rect x="40" y="220" width="320" height="12" rx="6" fill="#625850"/>
+      <circle cx="200" cy="120" r="26" fill="#f3c7a6"/>
+      <rect x="160" y="150" width="80" height="60" rx="30" fill="#2c6b56"/>
+      <rect x="128" y="130" width="14" height="40" rx="7" fill="#f3c7a6" transform="rotate(-20 135 150)"/>
+      <rect x="258" y="130" width="14" height="40" rx="7" fill="#f3c7a6" transform="rotate(20 265 150)"/>
+      <rect x="92" y="78" width="54" height="34" rx="6" fill="#fbd9c4"/>
+    </symbol>
+    <!-- LINE学習（スマホ） -->
+    <symbol id="sc-phone" viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="270" fill="#fde9dc"/>
+      <circle cx="70" cy="60" r="80" fill="#fbd9c4"/>
+      <rect x="140" y="24" width="120" height="226" rx="20" fill="#3a322c"/>
+      <rect x="148" y="40" width="104" height="194" rx="10" fill="#fffdfa"/>
+      <rect x="158" y="56" width="70" height="22" rx="11" fill="#bfe5d5"/>
+      <rect x="158" y="88" width="84" height="56" rx="10" fill="#fbd9c4"/>
+      <path d="M190 104 l20 12 l-20 12z" fill="#b95a17"/>
+      <rect x="182" y="156" width="60" height="22" rx="11" fill="#e2f4ec"/>
+      <rect x="158" y="188" width="56" height="22" rx="11" fill="#bfe5d5"/>
+      <circle cx="320" cy="200" r="40" fill="#e2f4ec"/>
+    </symbol>
+    <!-- 2人で -->
+    <symbol id="sc-two" viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="270" fill="#e2f4ec"/>
+      <circle cx="200" cy="40" r="70" fill="#fde9dc"/>
+      <circle cx="140" cy="112" r="32" fill="#f3c7a6"/><rect x="94" y="150" width="92" height="120" rx="40" fill="#2c6b56"/>
+      <circle cx="264" cy="118" r="30" fill="#e8b48e"/><rect x="222" y="154" width="84" height="116" rx="36" fill="#fbd9c4"/>
+      <rect x="182" y="150" width="14" height="44" rx="7" fill="#f3c7a6" transform="rotate(-30 189 172)"/>
+      <rect x="208" y="152" width="14" height="44" rx="7" fill="#e8b48e" transform="rotate(30 215 174)"/>
+    </symbol>
+    <!-- マンツーマン -->
+    <symbol id="sc-one" viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice">
+      <rect width="400" height="270" fill="#fbd9c4"/>
+      <circle cx="340" cy="220" r="80" fill="#fde9dc"/>
+      <circle cx="200" cy="108" r="36" fill="#f3c7a6"/>
+      <rect x="146" y="152" width="108" height="118" rx="44" fill="#fffdfa"/>
+      <rect x="118" y="140" width="16" height="52" rx="8" fill="#f3c7a6" transform="rotate(-25 126 166)"/>
+      <rect x="266" y="140" width="16" height="52" rx="8" fill="#f3c7a6" transform="rotate(25 274 166)"/>
+      <circle cx="80" cy="70" r="22" fill="#bfe5d5"/>
+    </symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header id="hd">
+  <div class="wrap hd">
+    <a class="logo" href="#top">Smile Poco<small>手話講師　音葉</small></a>
+    <nav aria-label="メニュー">
+      <a href="#about">はじめまして</a>
+      <a href="#history">これまでのこと</a>
+      <a href="#value">大切にしていること</a>
+      <a href="#lesson">できるレッスン</a>
+      <a class="btn" href="https://lin.ee/xvgmNYl" target="_blank" rel="noopener">LINEで友だち追加<span class="ic"><svg width="16" height="16"><use href="#chev"/></svg></span></a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ファーストビュー -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="fade-pair" data-fade>
+          <div class="scene on"><svg role="img" aria-label="手と手で気持ちを伝えるイラスト"><use href="#sc-hands"/></svg></div>
+          <div class="scene"><svg role="img" aria-label="オンラインで手話を教えているイラスト"><use href="#sc-online"/></svg></div>
+        </div>
+        <div class="fade-pair" data-fade>
+          <div class="scene on"><svg role="img" aria-label="スマホで手話の動画を見るイラスト"><use href="#sc-phone"/></svg></div>
+          <div class="scene"><svg role="img" aria-label="2人で手話をしているイラスト"><use href="#sc-two"/></svg></div>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <div>
+          <p class="lead reveal">手話講師　音葉｜スマイルぽこ</p>
+          <h1 class="reveal d1"><span class="phrase">手と手で、</span><br><span class="phrase">気持ちが伝わる。</span></h1>
+        </div>
+        <p class="tag reveal d2">Hand to hand,<br>heart to heart.</p>
+      </div>
+    </div>
+    <svg class="curve" style="right:-40px;top:440px;width:520px;--len:900" viewBox="0 0 520 300" aria-hidden="true"><path d="M10 280 C 120 60, 300 20, 510 120"/></svg>
+  </section>
+
+  <!-- はじめまして -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="en">Hello</span><span class="ja">はじめまして</span></div>
+      <div class="about-grid">
+        <div>
+          <h2 class="reveal"><span class="phrase">手話講師の</span><span class="phrase">音葉です。</span></h2>
+          <p class="reveal d1">聞こえない講師として、手話のオンラインレッスンをしています。</p>
+          <p class="reveal d2">「手話を覚えたいけれど、何から始めればいいかわからない」「近くに教室がない」。</p>
+          <p class="reveal d3">そんな方が、自宅で少しずつ練習できる場をつくっています。</p>
+        </div>
+        <div class="stack">
+          <div class="scene a reveal d1"><svg role="img" aria-label="オンラインで手話を教えているイラスト"><use href="#sc-online"/></svg></div>
+          <div class="scene b reveal d3"><svg role="img" aria-label="手と手で気持ちを伝えるイラスト"><use href="#sc-hands"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <svg class="curve peach" style="left:-60px;bottom:-40px;width:640px;--len:1000" viewBox="0 0 640 260" aria-hidden="true"><path d="M10 40 C 180 260, 420 240, 630 60"/></svg>
+  </section>
+
+  <!-- これまでのこと -->
+  <section class="history" id="history">
+    <div class="giant" id="giant" aria-hidden="true">Hand to hand, heart to heart. Hand to hand, heart to heart.</div>
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="en">History</span><span class="ja">これまでのこと</span></div>
+      <ol>
+        <li class="reveal"><span class="when">2020年</span><span>スマイルぽこの活動を開始</span></li>
+        <li class="reveal d1"><span class="when">研修講師</span><span>企業で、人に教える仕事を経験</span></li>
+        <li class="reveal d2"><span class="when">LINE学習</span><span>「毎日ちょい出し手話レッスン」を配信</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 大切にしていること -->
+  <section class="value" id="value">
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="en">Value</span><span class="ja">大切にしていること</span></div>
+      <div class="value-box reveal">
+        <p class="big"><span class="phrase">「知っている」手話から、</span><span class="phrase"><em>「使える」手話へ。</em></span></p>
+        <p>手話は英語と同じで、本で学ぶだけでは会話ができません。</p>
+        <p>実際に読み取り、表してみることで身についていきます。</p>
+      </div>
+    </div>
+    <svg class="curve" style="right:-80px;bottom:20px;width:600px;--len:900" viewBox="0 0 600 240" aria-hidden="true"><path d="M10 220 C 160 40, 380 10, 590 90"/></svg>
+  </section>
+
+  <!-- できるレッスン -->
+  <section class="lesson-sec" id="lesson">
+    <div class="wrap">
+      <div class="sec-title reveal"><span class="en">Lesson</span><span class="ja">できるレッスン</span></div>
+      <div class="lesson-grid">
+        <article class="lesson reveal">
+          <div class="scene"><svg role="img" aria-label="マンツーマンレッスンのイラスト"><use href="#sc-one"/></svg></div>
+          <div class="body"><h3>マンツーマンレッスン</h3><p>自分のペースで、基礎から学べます。</p></div>
+          <span class="num" aria-hidden="true">01</span>
+        </article>
+        <article class="lesson reveal d1">
+          <div class="scene"><svg role="img" aria-label="2人レッスンのイラスト"><use href="#sc-two"/></svg></div>
+          <div class="body"><h3>2人レッスン</h3><p>家族や友だちと一緒に、会話を練習できます。</p></div>
+          <span class="num" aria-hidden="true">02</span>
+        </article>
+        <article class="lesson reveal d2">
+          <div class="scene"><svg role="img" aria-label="スマホで学ぶLINE学習のイラスト"><use href="#sc-phone"/></svg></div>
+          <div class="body"><h3>LINE学習</h3><p>レッスンがない日も、毎日少しずつ続けられます。</p></div>
+          <span class="num" aria-hidden="true">03</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- お問い合わせ -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="en reveal" aria-hidden="true">Contact</div>
+      <p class="reveal d1">まずはお気軽に、LINEでお声がけください。</p>
+      <a class="btn reveal d2" href="https://lin.ee/xvgmNYl" target="_blank" rel="noopener">LINEで友だち追加<span class="ic"><svg width="18" height="18"><use href="#chev"/></svg></span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap ft">
+    <div>
+      <p>手と手で、気持ちが伝わる。</p>
+      <div class="logo">Smile Poco</div>
+    </div>
+    <small>&copy; スマイルぽこ</small>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 開いたときのロゴを 2 秒後に消す
+  const op = document.getElementById('opening');
+  setTimeout(() => op.classList.add('done'), reduce ? 0 : 2000);
+
+  // スクロールしたらヘッダーに地を付け、背景の英字を横に流す
+  const hd = document.getElementById('hd');
+  const giant = document.getElementById('giant');
+  const onScroll = () => {
+    hd.classList.toggle('scrolled', scrollY > 40);
+    if (reduce) return;
+    const r = giant.parentElement.getBoundingClientRect();
+    const p = (innerHeight - r.top) / (innerHeight + r.height); // 0〜1
+    giant.style.transform = `translateX(${-p * 40}%)`;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 画面に入ったら浮き上がる／曲線を描く
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.reveal,.curve').forEach(el => io.observe(el));
+
+  // ファーストビューの絵を 5 秒ごとに入れ替える
+  if (!reduce) {
+    document.querySelectorAll('[data-fade]').forEach((pair, i) => {
+      const s = pair.querySelectorAll('.scene');
+      let k = 0;
+      setTimeout(() => setInterval(() => {
+        s[k].classList.remove('on'); k = (k + 1) % s.length; s[k].classList.add('on');
+      }, 5000), i * 1200);
+    });
+  }
+})();
+</script>
+</body>
+</html>
