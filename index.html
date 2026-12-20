@@ -122,10 +122,12 @@ p{max-width:21em}  /* 1行を短く */
 /* ---------- これまでのこと：背景に薄く流れる英字 ---------- */
 .giant{position:absolute;top:48px;left:0;white-space:nowrap;font-family:var(--serif);font-style:italic;
   font-size:clamp(96px,16vw,220px);line-height:1;color:rgba(44,107,86,.07);pointer-events:none;z-index:-1;will-change:transform;letter-spacing:0}
+.giant br.sp{display:none}
 .history ol{list-style:none;max-width:720px;margin-left:auto}
 .history li{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:baseline;padding:32px 0;border-bottom:1px solid var(--line)}
 .history li:first-child{border-top:1px solid var(--line)}
 .history .when{font-weight:700;color:var(--mint-deep)}
+.history .note{display:block;font-size:13px;color:var(--ink-sub);line-height:1.7;margin-top:4px}
 
 /* ---------- 大切にしていること ---------- */
 .value-box{background:var(--surface);border-radius:calc(var(--r) * 1.5);padding:72px 64px;position:relative;overflow:hidden;
@@ -135,13 +137,14 @@ p{max-width:21em}  /* 1行を短く */
 .value .big{font-size:clamp(24px,3.6vw,38px);font-weight:700;line-height:1.7;margin-bottom:32px;max-width:none}
 .value .big em{font-style:normal;background:linear-gradient(transparent 62%,var(--mint) 62%)}
 .value p:not(.big){color:var(--ink-sub)}
+.value p:not(.big)+p{margin-top:20px}
 
 /* ---------- できるレッスン ---------- */
 .lesson-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .lesson{background:var(--surface);border-radius:var(--r);overflow:hidden;position:relative;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
 .lesson:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(58,50,44,.4)}
 .lesson .scene{height:200px;border-radius:0}
-.lesson .body{padding:28px 28px 36px}
+.lesson .body{padding:28px 28px 36px;position:relative;z-index:1} /* 文字を飾りの数字より前に */
 .lesson h3{font-size:18px;line-height:1.6;margin-bottom:8px}
 .lesson p{font-size:15px;color:var(--ink-sub)}
 .lesson .num{position:absolute;right:16px;bottom:-14px;font-family:var(--serif);font-style:italic;font-size:88px;line-height:1;color:rgba(191,229,213,.6)}
@@ -170,6 +173,10 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
   .about-grid{grid-template-columns:1fr;gap:48px}
   .stack{height:320px}
   .history li{grid-template-columns:1fr;gap:4px;padding:24px 0}
+  /* スマホでは背景の英字を流さず、2行に折り返して全部見せる */
+  .giant{font-size:10.5vw;line-height:1.15;top:auto;bottom:12px;padding-inline:20px;transform:none!important}
+  .giant .dup{display:none}
+  .giant br.sp{display:inline}
   .value-box{padding:48px 28px}
   .lesson-grid{grid-template-columns:1fr}
   section{padding-block:96px}
@@ -178,6 +185,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 @media (max-width:480px){
   .logo small{display:none}
   .btn{font-size:13px;padding:8px 8px 8px 16px}
+  .value .big{font-size:20px} /* 「知っている」手話から、を1行に収める */
 }
 
 /* 動きを減らす設定の人には、最初から全部見せる */
@@ -317,9 +325,9 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
       <div class="about-grid">
         <div>
           <h2 class="reveal"><span class="phrase">手話講師の</span><span class="phrase">音葉です。</span></h2>
-          <p class="reveal d1">聞こえない講師として、手話のオンラインレッスンをしています。</p>
-          <p class="reveal d2">「手話を覚えたいけれど、何から始めればいいかわからない」「近くに教室がない」。</p>
-          <p class="reveal d3">そんな方が、自宅で少しずつ練習できる場をつくっています。</p>
+          <p class="reveal d1">聞こえない講師として、<br>手話のオンラインレッスンを<br>しています。</p>
+          <p class="reveal d2">「手話を覚えたいけれど、<br>何から始めればいいかわからない」<br>「近くに教室がない」。</p>
+          <p class="reveal d3">そんな方が、自宅で<br>少しずつ練習できる場を<br>つくっています。</p>
         </div>
         <div class="stack">
           <div class="scene a reveal d1"><svg role="img" aria-label="オンラインで手話を教えているイラスト"><use href="#sc-online"/></svg></div>
@@ -332,13 +340,15 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
 
   <!-- これまでのこと -->
   <section class="history" id="history">
-    <div class="giant" id="giant" aria-hidden="true">Hand to hand, heart to heart. Hand to hand, heart to heart.</div>
+    <div class="giant" id="giant" aria-hidden="true"><span>Hand to hand,<br class="sp"> heart to heart.</span><span class="dup"> Hand to hand, heart to heart.</span></div>
     <div class="wrap">
       <div class="sec-title reveal"><span class="en">History</span><span class="ja">これまでのこと</span></div>
       <ol>
         <li class="reveal"><span class="when">2020年</span><span>スマイルぽこの活動を開始</span></li>
-        <li class="reveal d1"><span class="when">研修講師</span><span>企業で、人に教える仕事を経験</span></li>
-        <li class="reveal d2"><span class="when">LINE学習</span><span>「毎日ちょい出し手話レッスン」を配信</span></li>
+        <li class="reveal d1"><span class="when">手話講師</span><span>手話サークルでの講演、<br>自主開催のレッスン、<br>教育機関での手話講師</span></li>
+        <li class="reveal d2"><span class="when">研修講師</span><span>企業で、障がい者支援の教育や<br>新入社員研修などを担当</span></li>
+        <li class="reveal d1"><span class="when">LINE学習</span><span>「Study SL」を配信<br><small class="note">SLは Sign Language（手話）の頭文字です</small></span></li>
+        <li class="reveal d2"><span class="when">資格</span><span>保育士、幼稚園教諭、<br>小学校教諭、特別支援学校教諭</span></li>
       </ol>
     </div>
   </section>
@@ -349,8 +359,9 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
       <div class="sec-title reveal"><span class="en">Value</span><span class="ja">大切にしていること</span></div>
       <div class="value-box reveal">
         <p class="big"><span class="phrase">「知っている」手話から、</span><span class="phrase"><em>「使える」手話へ。</em></span></p>
-        <p>手話は英語と同じで、本で学ぶだけでは会話ができません。</p>
-        <p>実際に読み取り、表してみることで身についていきます。</p>
+        <p>手話を覚えたいきっかけの先には、<br>手話を必要としている相手がいます。</p>
+        <p>知っているだけでは、<br>会話は成り立ちません。<br>英語も同じです。</p>
+        <p>だからこそ、<br>使える手話を身につけてほしい。</p>
       </div>
     </div>
     <svg class="curve" style="right:-80px;bottom:20px;width:600px;--len:900" viewBox="0 0 600 240" aria-hidden="true"><path d="M10 220 C 160 40, 380 10, 590 90"/></svg>
@@ -363,17 +374,17 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
       <div class="lesson-grid">
         <article class="lesson reveal">
           <div class="scene"><svg role="img" aria-label="マンツーマンレッスンのイラスト"><use href="#sc-one"/></svg></div>
-          <div class="body"><h3>マンツーマンレッスン</h3><p>自分のペースで、基礎から学べます。</p></div>
+          <div class="body"><h3>マンツーマンレッスン</h3><p>自分のペースで、<br>手話を基礎から覚えられます。</p></div>
           <span class="num" aria-hidden="true">01</span>
         </article>
         <article class="lesson reveal d1">
-          <div class="scene"><svg role="img" aria-label="2人レッスンのイラスト"><use href="#sc-two"/></svg></div>
-          <div class="body"><h3>2人レッスン</h3><p>家族や友だちと一緒に、会話を練習できます。</p></div>
+          <div class="scene"><svg role="img" aria-label="手話で会話しているイラスト"><use href="#sc-two"/></svg></div>
+          <div class="body"><h3>コミュニケーションレッスン</h3><p>会話が中心のレッスン。<br>ろうの世界についても学べます。<br>1人でも、2人でも受けられます。</p></div>
           <span class="num" aria-hidden="true">02</span>
         </article>
         <article class="lesson reveal d2">
           <div class="scene"><svg role="img" aria-label="スマホで学ぶLINE学習のイラスト"><use href="#sc-phone"/></svg></div>
-          <div class="body"><h3>LINE学習</h3><p>レッスンがない日も、毎日少しずつ続けられます。</p></div>
+          <div class="body"><h3>LINE学習</h3><p>レッスンがない日も、<br>毎日少しずつ続けられます。</p></div>
           <span class="num" aria-hidden="true">03</span>
         </article>
       </div>
@@ -384,7 +395,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line)}
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="en reveal" aria-hidden="true">Contact</div>
-      <p class="reveal d1">まずはお気軽に、LINEでお声がけください。</p>
+      <p class="reveal d1">まずはお気軽に、<br>LINEでお声がけください。</p>
       <a class="btn reveal d2" href="https://lin.ee/xvgmNYl" target="_blank" rel="noopener">LINEで友だち追加<span class="ic"><svg width="18" height="18"><use href="#chev"/></svg></span></a>
     </div>
   </section>
